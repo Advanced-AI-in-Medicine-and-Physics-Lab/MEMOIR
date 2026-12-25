@@ -1,0 +1,57 @@
+{
+  "seed": 20260731,
+  "data": {
+    "triplet_root": "../data/vimeo_triplet",
+    "flow_cache_root": "../data/flow_cache",
+    "evaluation_list": "eval_20_videos.txt",
+    "history_length": 8,
+    "crop_size": 256
+  },
+  "interpolator": {
+    "checkpoint": "../checkpoints/memoir/diffusion/model.pth",
+    "args": "../checkpoints/memoir/diffusion/args.json",
+    "inference_steps": 25,
+    "reduction_factor": 4
+  },
+  "context": {
+    "kind": "vjepa_dense",
+    "fusion": "multiscale_cross_attention",
+    "attention_dim": 256,
+    "attention_heads": 8,
+    "memory_grid": 8,
+    "ffn_multiplier": 2,
+    "hub_repo": "facebookresearch/vjepa2:45d025f636dfc58fc2426905fc4a1ab755b1c3e5",
+    "hub_model": "vjepa2_1_vit_base_384",
+    "input_size": 384,
+    "patch_size": 16,
+    "tubelet_size": 2,
+    "context_channels": 256
+  },
+  "training": {
+    "epochs": 200,
+    "batch_size": 16,
+    "validation_batch_size": 32,
+    "validation_every": 5,
+    "validation_inference_steps": 8,
+    "validation_resize_to_fit": true,
+    "gradient_accumulation": 1,
+    "learning_rate": 0.0001,
+    "backbone_learning_rate": 0.0001,
+    "lr_schedule": "cosine",
+    "warmup_epochs": 5,
+    "min_lr_ratio": 0.05,
+    "train_backbone": true,
+    "initialize_backbone": true,
+    "weight_decay": 0.01,
+    "lambda_flow": 1.0,
+    "lambda_charbonnier": 0.2,
+    "lambda_lpips": 0.05,
+    "mixed_precision": "bf16",
+    "num_workers": 16
+  },
+  "evaluation": {
+    "fps": 5,
+    "psnr_floor_db": -100.0,
+    "save_videos": true
+  }
+}

@@ -1,0 +1,16 @@
+MEMOIR
+Copyright 2026 MEMOIR contributors
+
+This project includes modified source from MoMo, "Disentangled Motion
+Modeling for Video Frame Interpolation" (AAAI 2025), under the Apache
+License 2.0.
+
+Original MoMo source:
+https://github.com/JHLew/MoMo
+
+The adapted files are identified in:
+src/memoir/backbones/motion_diffusion/
+
+V-JEPA 2.1 is loaded as an external runtime dependency from the official
+facebookresearch/vjepa2 repository. Its code and model weights remain under
+their upstream license terms and are not redistributed by this repository.

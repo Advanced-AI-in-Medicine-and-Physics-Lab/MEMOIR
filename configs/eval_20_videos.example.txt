@@ -1,0 +1,4 @@
+# Copy this file to configs/eval_20_videos.txt and list one evaluation video per line.
+# Paths are resolved relative to this directory.
+../data/evaluation/example_video_01.mp4
+../data/evaluation/example_video_02.mp4

@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "memoir"
+version = "1.0.0"
+description = "MEMOIR: causal memory conditioning for DSA video frame interpolation"
+readme = "README.md"
+authors = [{name = "MEMOIR contributors"}]
+requires-python = ">=3.10,<3.13"
+license = {file = "LICENSE"}
+dependencies = [
+  "torch>=2.11,<2.12",
+  "torchvision>=0.26,<0.27",
+  "diffusers>=0.37,<0.38",
+  "accelerate==0.23.0",
+  "einops==0.6.1",
+  "timm==1.0.26",
+  "lpips==0.1.4",
+  "DISTS-pytorch==0.1",
+  "numpy==1.26.4",
+  "opencv-python==4.10.0.82",
+  "tqdm>=4.66,<5",
+]
+
+[project.scripts]
+memoir-train = "memoir.cli:train_main"
+memoir-evaluate = "memoir.cli:evaluate_main"
+
+[project.optional-dependencies]
+dev = ["pytest==9.0.3"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: uses real checkpoints, datasets, or downloaded models"]
+
+[project.urls]
+Repository = "https://github.com/Advanced-AI-in-Medicine-and-Physics-Lab/MEMOIR"
